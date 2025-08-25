@@ -1,0 +1,6339 @@
+{
+  "name": "Dynatrace Cluster API v1",
+  "uid": "mtXynUFW9AqeYw7Z1lzA6",
+  "version": "1",
+  "items": [
+    {
+      "uid": "jUft88riPrbgRNegjRdwo",
+      "name": "Backup configuration",
+      "type": "folder",
+      "items": [
+        {
+          "uid": "y9ZXkkTsXS5hM9yEfcDEq",
+          "name": "Check if given directory is valid for backup in the cluster",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/backup/clusterCheckDir",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "O025rGgfDrdWgLD0suGvR",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "aBFjYd0YPqmHgVXMMS1qc",
+                "name": "dir",
+                "value": "",
+                "description": "Backup store directory path parameter. Missing or empty values will return a 'Bad Request'",
+                "type": "query"
+              },
+              {
+                "uid": "GCJK47e14pMiplBukt7cC",
+                "name": "datacenter",
+                "value": "",
+                "description": "Datacenter where backup should be executed. Should be omitted for Single Datacenter Cluster",
+                "type": "query"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 1
+        },
+        {
+          "uid": "ayy9yfDMVkd7fUGMA1LJ2",
+          "name": "Return backup configuration overview",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/backup/config",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "GcK8OW1W2RosH9KL2b5LO",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 2
+        },
+        {
+          "uid": "9prWFyUS0oJYgK3okDwhe",
+          "name": "Change backup configuration",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/backup/config",
+            "method": "PUT",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "W8QnfcN05tedYdiqyo5nH",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"bandwidthLimitMbits\": 0,\n  \"cassandraScheduledTime\": 0,\n  \"datacenter\": \"\",\n  \"enabled\": false,\n  \"includeLm20Data\": false,\n  \"includeRumData\": false,\n  \"includeTsMetricData\": false,\n  \"maxEsSnapshotsToClean\": 0,\n  \"pauseBackups\": false,\n  \"storagePath\": \"\"\n}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 3
+        },
+        {
+          "uid": "8k7DI5bVXrkv64u1byZyv",
+          "name": "Check status of change backup configuration",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/backup/config/status",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "yAhmeS9YJeuzsS42N91J1",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "56aihPGmNK0x9ugXtM3tx",
+                "name": "requestId",
+                "value": "",
+                "description": "",
+                "type": "query"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 4
+        }
+      ]
+    },
+    {
+      "uid": "SQWRA1r2FaWdwAIB8TOwP",
+      "name": "Startup configuration",
+      "type": "folder",
+      "items": [
+        {
+          "uid": "eEg6aOCCa5Q6iNCCugdZi",
+          "name": "Get ActiveGate config properties",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/bootstrapManagement/files/ag/configProperties",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "h520lDhoRS3hEP1luXnXk",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 1
+        },
+        {
+          "uid": "n9nmPRxxcicKZbVeEeoEx",
+          "name": "Get ActiveGate secure config properties",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/bootstrapManagement/files/ag/secureConfigProperties",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "xyCqt878o9C32ace8uKZ7",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 2
+        },
+        {
+          "uid": "giCkJ7D6N6xrgoVvsO80J",
+          "name": "Get config properties",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/bootstrapManagement/files/configProperties",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "rH3nrEigwhuav0v6aNZpb",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 3
+        },
+        {
+          "uid": "yh7L8aQE8Qb4HmkH0pYRG",
+          "name": "Get installer metadata",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/bootstrapManagement/files/installerMetadata",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "IKyuQ4KC4iVHD0miYAy2t",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 4
+        },
+        {
+          "uid": "L6YOXPzvN1ZjIpOPQPjkx",
+          "name": "Get key store",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/bootstrapManagement/files/keyStore",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "FgVpyl9i9bwfhdZ9EqrFY",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 5
+        },
+        {
+          "uid": "wI3uZIA7iR03ThUCtPFgn",
+          "name": "Get runtime properties",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/bootstrapManagement/files/runtimeProperties",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "adqj2Yrot3rmQJKrUJC5u",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 6
+        },
+        {
+          "uid": "XaQI9AQwYH0ToLa6mvARR",
+          "name": "Get secure config properties",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/bootstrapManagement/files/secureConfigProperties",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "d8wxtajV3hBsGBay2TICU",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 7
+        },
+        {
+          "uid": "nr0zbON9IarI2TCORNuwY",
+          "name": "Get new node id",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/bootstrapManagement/newNodeId",
+            "method": "POST",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "95tRYlApkr63OOlDvvJcP",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 8
+        }
+      ]
+    },
+    {
+      "uid": "PGbqvqyMn8nam8S6NMP5H",
+      "name": "Cassandra",
+      "type": "folder",
+      "items": [
+        {
+          "uid": "y8HmTTjt0aZQI89UUtxpV",
+          "name": "Check if specified node of Cassandra is visible as up and normal on all other nodes",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/cassandra/cluster/isNodeFullyConnected/:nodeIpToCheck",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "735d57m6TTdMheSmNDWQi",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "09UPS5eB8uSRhr7ODv5nC",
+                "name": "nodeIpToCheck",
+                "value": "",
+                "description": "",
+                "enabled": true,
+                "type": "path"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 1
+        }
+      ]
+    },
+    {
+      "uid": "HMb2DsuWQGxmj8qC5fHzF",
+      "name": "Cluster",
+      "type": "folder",
+      "items": [
+        {
+          "uid": "CWB8WKzn3CwV5zrZhY52Q",
+          "name": "Get information about known servers",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/cluster",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "aYo6FpXrQl5HQZGtMFxhI",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 1
+        },
+        {
+          "uid": "RFplFpRWZsVJx6kpBtpQR",
+          "name": "Get cluster nodes configuration",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/cluster/configuration",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "5Do2pe4YrDkywkBiPMdFi",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 2
+        },
+        {
+          "uid": "vVRb6IYglH8e1O70sz7Q3",
+          "name": "Configure cluster nodes responsibilities (web UI and agent traffic)",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/cluster/configuration",
+            "method": "POST",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "FRA0sAT84G5vjPz2mFMrn",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"clusterNodes\": [\n    {\n      \"agent\": false,\n      \"id\": 0,\n      \"webUI\": false\n    }\n  ]\n}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 3
+        },
+        {
+          "uid": "lcA6kOQYLDNsCwl5b2zzX",
+          "name": "Get statuses of all cluster nodes configuration updates (current and previous)",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/cluster/configuration/status",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "h5LdNzRfT1hAh8CqN3DsZ",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 4
+        },
+        {
+          "uid": "Dam31LtR7J4ebVesUgSWu",
+          "name": "Get status of cluster nodes configuration update requested at the given time",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/cluster/configuration/status/:requestedAt",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "QqkKpfUZWxkQnTHZyymTE",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "MorqoMWspaKRME3x7eBOU",
+                "name": "requestedAt",
+                "value": "",
+                "description": "",
+                "enabled": true,
+                "type": "path"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 5
+        },
+        {
+          "uid": "pU2VZaSvszKwFJH8dmLnQ",
+          "name": "Get details about the current cluster maintenance state",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/cluster/maintenance",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "n2iNBoXaDLP9GChBrLNY3",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 6
+        },
+        {
+          "uid": "BcawaxcVV9cBx9HqSmWeF",
+          "name": "Disable the maintenance of the cluster",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/cluster/maintenance/off",
+            "method": "POST",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "7A0wtkssSETjKklFN0jE8",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 7
+        },
+        {
+          "uid": "dq9XisCGPbzYDsO3n5tKs",
+          "name": "Enable the maintenance of the cluster.",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/cluster/maintenance/on",
+            "method": "POST",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "xWJvS7CeAiXOQMhyn7Dxd",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 8
+        },
+        {
+          "uid": "IE1nwc9269Rdpf5FCK7eq",
+          "name": "Get basic cluster information",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/cluster/metadata",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "27sAvYThhxgwHNLtDVNVG",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 9
+        }
+      ]
+    },
+    {
+      "uid": "3dEqGN50wZ2b3fRaFxyCr",
+      "name": "Elasticsearch Management API",
+      "type": "folder",
+      "items": [
+        {
+          "uid": "5EEr1s51cDuiiCkISdXdv",
+          "name": "Deletes auto follow pattern for MultiDC environment",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/elastic/ccr/autoFollowPattern",
+            "method": "DELETE",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "2CKTcOEWkO8s3M1MdVRjS",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 1
+        },
+        {
+          "uid": "h0yQg7V1W7qZM0JWwUU7c",
+          "name": "Creates auto follow pattern for MultiDC environment",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/elastic/ccr/autoFollowPattern",
+            "method": "POST",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "LaqpHCgneMku38BjM5yiC",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 2
+        },
+        {
+          "uid": "bfheDl8jz79etAd6Ju6WF",
+          "name": "Get Elasticsearch outdated indices",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/elastic/outdatedIndices",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "8IJqEuwAiYNHaBtEYp61J",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "eLtgoLWRWuZUTreJo91Ap",
+                "name": "version",
+                "value": "",
+                "description": "",
+                "type": "query"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 3
+        },
+        {
+          "uid": "EgtHKBMD93IMLEQin2eaR",
+          "name": "Checks if it is safe to upgrade elasticsearch ",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/elastic/upgradeStatus",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "HvwdPKVKM2Zu4HTw5lNyf",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "wgC9n6TTphJ28W7bt4CeR",
+                "name": "expectedElasticsearchNodes",
+                "value": "",
+                "description": "",
+                "type": "query"
+              },
+              {
+                "uid": "PInXBD7ZY5ynShgZ3hLrh",
+                "name": "version",
+                "value": "",
+                "description": "",
+                "type": "query"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 4
+        }
+      ]
+    },
+    {
+      "uid": "NQ1CzazFvQHalpMYZ7SRT",
+      "name": "Public endpoints",
+      "type": "folder",
+      "items": [
+        {
+          "uid": "QFQ59tm6EivBI08JeZeTc",
+          "name": "Get cluster UI addresses used for help chat",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/endpoint/additionalWebUiAddresses",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "azLqZnMe9heCx91mFxci6",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 1
+        },
+        {
+          "uid": "iL7nnzCfXYsqx7VriVpPH",
+          "name": "Update cluster UI addresses used for help chat",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/endpoint/additionalWebUiAddresses",
+            "method": "POST",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "paNNYuugW9euka9AlsqdQ",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"additionalAddresses\": []\n}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 2
+        },
+        {
+          "uid": "UENmj7KGYvyan2vvwNgiR",
+          "name": "Get beacon forwarder address",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/endpoint/beaconForwarderAddress",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "DkUa4GYWBbUghzoXXjvCS",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 3
+        },
+        {
+          "uid": "MvNDE0iV5cPrY3TnENX55",
+          "name": "Update beacon forwarder address",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/endpoint/beaconForwarderAddress",
+            "method": "POST",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "ySzqsWFUZD3YOJKMB5Ga6",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"address\": \"\"\n}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 4
+        },
+        {
+          "uid": "VW1baLlcLkzdcvSbJ6Cn2",
+          "name": "Get root CDN address",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/endpoint/cdnAddress",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "kfAcEHR1Dr1NCyX5hMqs6",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 5
+        },
+        {
+          "uid": "pO4A6aFgVIdrKselumvdt",
+          "name": "Update root CDN address",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/endpoint/cdnAddress",
+            "method": "POST",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "glLswe7RmRXzSgnX3rcu3",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"address\": \"\"\n}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 6
+        },
+        {
+          "uid": "NfPConoQTbfTOl26GcnUZ",
+          "name": "Get node IP for OneAgents",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/endpoint/publicIp/agents/:nodeId",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "jJjvBLVIBBmcPKRPBncfj",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "6QFpS7KnWtLMGxOVw2B9S",
+                "name": "nodeId",
+                "value": "",
+                "description": "Node ID",
+                "enabled": true,
+                "type": "path"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 7
+        },
+        {
+          "uid": "zepB2rCyOcpXa1Mv3wXTX",
+          "name": "Store node IP for OneAgents",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/endpoint/publicIp/agents/:nodeId",
+            "method": "PUT",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "JtUexM8KCK8M7Ky7BwQBp",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "FeZ963ZAJBaVehetMlSSW",
+                "name": "nodeId",
+                "value": "",
+                "description": "Node ID",
+                "enabled": true,
+                "type": "path"
+              }
+            ],
+            "body": {
+              "mode": "json",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 8
+        },
+        {
+          "uid": "r8O9VBneuvlvQPheaATbX",
+          "name": "Get node IP for domain",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/endpoint/publicIp/domain/:nodeId",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "nfiPxrhqRKMWeaFXLFghm",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "J71LMnDO2QWLT4Hy3xh50",
+                "name": "nodeId",
+                "value": "",
+                "description": "Node ID",
+                "enabled": true,
+                "type": "path"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 9
+        },
+        {
+          "uid": "RwwIAH5Voq5ZZqyL0qZk1",
+          "name": "Store node IP for domain",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/endpoint/publicIp/domain/:nodeId",
+            "method": "PUT",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "b9ZPKMGxRJpfHxd0NvMxq",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "DrphRo65erRNcQd0jFixs",
+                "name": "nodeId",
+                "value": "",
+                "description": "Node ID",
+                "enabled": true,
+                "type": "path"
+              }
+            ],
+            "body": {
+              "mode": "json",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 10
+        },
+        {
+          "uid": "hsyI6ppUOEMghztReVq1l",
+          "name": "Get WebUi address",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/endpoint/webUiAddress",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "VoY4PxxuFJiOJG7rK2dkV",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 11
+        },
+        {
+          "uid": "meHVqxVjrit818PLo9Fxm",
+          "name": "Update WebUi address",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/endpoint/webUiAddress",
+            "method": "POST",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "8ZwZi9wUn2ssRJDtlWSSn",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"address\": \"\"\n}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 12
+        }
+      ]
+    },
+    {
+      "uid": "ZmLKuxSwsU4H3ZxRHIA7Z",
+      "name": "Firewall configuration",
+      "type": "folder",
+      "items": [
+        {
+          "uid": "Tc6nVroq7ocgCddj6ViLU",
+          "name": "Add cluster node",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/firewallManagement/addClusterNode",
+            "method": "POST",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "MliDqsjIiu0e6CwvCiva3",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"agent\": false,\n  \"datacenter\": \"\",\n  \"id\": 0,\n  \"ipAddress\": \"\",\n  \"kubernetesRole\": \"\",\n  \"webUI\": false\n}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 1
+        },
+        {
+          "uid": "EpNztUONX4NipoEeuydWQ",
+          "name": "Get cluster nodes",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/firewallManagement/clusterNodes",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "XuYAviJ8LXjERwdL6VQbt",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 2
+        },
+        {
+          "uid": "DBy8LoFtUxCj60NSGK45v",
+          "name": "getAsyncNodeRemovalStatus",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/firewallManagement/removeClusterNode",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "KdwobvsFzxhlGqjIwJMsR",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 3
+        },
+        {
+          "uid": "IxIcfSsNjb2w8jjvOHW9A",
+          "name": "Remove cluster node",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/firewallManagement/removeClusterNode",
+            "method": "POST",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "Nfm0dJC9Lo66tItYutisY",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"ipAddress\": \"\"\n}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 4
+        },
+        {
+          "uid": "Ed1RQneIHvBl9dgLkJEDS",
+          "name": "removeClusterNodesDeleteMethod",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/firewallManagement/removeClusterNode/:ip",
+            "method": "DELETE",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "JGptTYGPukgjMjJUoOoql",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "5M60O8miX5hUPPWQQLH4o",
+                "name": "ip",
+                "value": "",
+                "description": "",
+                "enabled": true,
+                "type": "path"
+              },
+              {
+                "uid": "o5O4UJfxVlPCx7H6D9JV9",
+                "name": "scope",
+                "value": "",
+                "description": "",
+                "type": "query"
+              },
+              {
+                "uid": "8qUDtuDLcj6RncARNrx8U",
+                "name": "asyncCrossNodeCommunication",
+                "value": "",
+                "description": "",
+                "type": "query"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 5
+        }
+      ]
+    },
+    {
+      "uid": "eQmAFEEaNTvtY5fizcKdS",
+      "name": "User groups",
+      "type": "folder",
+      "items": [
+        {
+          "uid": "sQUxEaRLB5pAGY81HYei2",
+          "name": "Get groups",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/groups",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "Ltvw2DluVlg1antNVrkna",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 1
+        },
+        {
+          "uid": "Ct7vauxcghAkUbbi05aiT",
+          "name": "Create group",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/groups",
+            "method": "POST",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "ZatCHScj8F9AOAhFYVeOV",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"accessRight\": {},\n  \"id\": \"\",\n  \"isAccessAccount\": false,\n  \"isClusterAdminGroup\": false,\n  \"isManageAccount\": false,\n  \"ldapGroupNames\": [],\n  \"name\": \"\",\n  \"ssoGroupNames\": []\n}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 2
+        },
+        {
+          "uid": "w2agazUKVlGyKTUlnrwtO",
+          "name": "Update group",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/groups",
+            "method": "PUT",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "uJjqJDDx11MRcJ1T5KEGx",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"accessRight\": {},\n  \"id\": \"\",\n  \"isAccessAccount\": false,\n  \"isClusterAdminGroup\": false,\n  \"isManageAccount\": false,\n  \"ldapGroupNames\": [],\n  \"name\": \"\",\n  \"ssoGroupNames\": []\n}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 3
+        },
+        {
+          "uid": "kUodBGVneVWGOXFf83aYQ",
+          "name": "Create groups",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/groups/bulk",
+            "method": "POST",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "LBs2hVr7TzM3Xa7xYGyD2",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "[\n  {\n    \"accessRight\": {},\n    \"id\": \"\",\n    \"isAccessAccount\": false,\n    \"isClusterAdminGroup\": false,\n    \"isManageAccount\": false,\n    \"ldapGroupNames\": [],\n    \"name\": \"\",\n    \"ssoGroupNames\": []\n  }\n]",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 4
+        },
+        {
+          "uid": "1TIcoMjVZq6HrbV2FebgB",
+          "name": "Get management zone permissions for all groups",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/groups/managementZones",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "LIHw5pDG6nPUVx7YSZ2Le",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "UZKgzLy9TkpAPIXtJ1VA4",
+                "name": "includeEmptyEntries",
+                "value": "",
+                "description": "Should include empty entries in response",
+                "type": "query"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 5
+        },
+        {
+          "uid": "mCtZJ3BaTQG1hdCI0Wyf7",
+          "name": "Update management zone permissions for a single group",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/groups/managementZones",
+            "method": "PUT",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "AzNEhNR7CgTfVHBZIcfzq",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"groupId\": \"\",\n  \"mzPermissionsPerEnvironment\": [\n    {\n      \"environmentUuid\": \"\",\n      \"mzPermissions\": [\n        {\n          \"mzId\": \"\",\n          \"permissions\": []\n        }\n      ]\n    }\n  ]\n}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 6
+        },
+        {
+          "uid": "wNuyj56vdnBAvXMrR87yW",
+          "name": "Get management zone permissions for a given group",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/groups/managementZones/:groupId",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "e3j75H9OQ29z8F5D0CIPF",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "AldTlNiSVq3imKMfG2bFw",
+                "name": "groupId",
+                "value": "",
+                "description": "Group ID path parameter. Missing or empty values will return a 'Bad Request'.",
+                "enabled": true,
+                "type": "path"
+              },
+              {
+                "uid": "mxnO0D53NCVfMO3aPdPAS",
+                "name": "includeEmptyEntries",
+                "value": "",
+                "description": "Should include empty entries in response",
+                "type": "query"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 7
+        },
+        {
+          "uid": "HG3wqzdyKBdDe3899LHpa",
+          "name": "Delete group",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/groups/:groupId",
+            "method": "DELETE",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "fZb7BddksvUvdUFA1aBtV",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "YasgZL2cBl09Csy39X88R",
+                "name": "groupId",
+                "value": "",
+                "description": "Group ID path parameter. Missing or empty values will return a 'Bad Request'.",
+                "enabled": true,
+                "type": "path"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 8
+        },
+        {
+          "uid": "dPLTVLh7DEqJWTeoRPRaJ",
+          "name": "Get group",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/groups/:groupId",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "7e531uBJJo5MHrDBQAmF5",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "ZRiVrzIkDCMMcKeEOgz7J",
+                "name": "groupId",
+                "value": "",
+                "description": "Group ID path parameter. Missing or empty values will return a 'Bad Request'.",
+                "enabled": true,
+                "type": "path"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 9
+        }
+      ]
+    },
+    {
+      "uid": "lJFRMlzNvUFENl7bvTYqu",
+      "name": "Migration to multi-datacenter deployment",
+      "type": "folder",
+      "items": [
+        {
+          "uid": "7sUokPD5GrYKXOUCC5cwZ",
+          "name": "Start cassandra migration in current datacenter | maturity=EARLY_ADOPTER",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/multiDc/migration/cassandra/currentDc",
+            "method": "POST",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "KAVn5mjtfRQFm3geB93xk",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 1
+        },
+        {
+          "uid": "ob6a5m63k8d334hy1vrgt",
+          "name": "Get cassandra migration status in current datacenter | maturity=EARLY_ADOPTER",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/multiDc/migration/cassandra/currentDc/:requestId",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "xm3VrVn79Dg5DlKro0ADd",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "kLMvUyZu5f68DnicGqnwI",
+                "name": "requestId",
+                "value": "",
+                "description": "",
+                "enabled": true,
+                "type": "path"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 2
+        },
+        {
+          "uid": "UiO7YKwBAzLzECtSrXn9V",
+          "name": "Start cassandra migration in new datacenter | maturity=EARLY_ADOPTER",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/multiDc/migration/cassandra/newDc",
+            "method": "POST",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "jmkjQsmLtUfZ6bHrtysr3",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 3
+        },
+        {
+          "uid": "g5HoJ78Ji7t9YBa5UQ4Rv",
+          "name": "Get cassandra migration status in new datacenter | maturity=EARLY_ADOPTER",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/multiDc/migration/cassandra/newDc/:requestId",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "II2lz2RPQhxW0dOYRSio9",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "p4ttcd9y16RRWmSI1KXIR",
+                "name": "requestId",
+                "value": "",
+                "description": "",
+                "enabled": true,
+                "type": "path"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 4
+        },
+        {
+          "uid": "Bv7twafyVMbBe4oDRbClg",
+          "name": "Get cassandra rebuild status | maturity=EARLY_ADOPTER",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/multiDc/migration/cassandra/rebuild",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "9wZUvs2UM0WcQPqo3Wefp",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 5
+        },
+        {
+          "uid": "Q8tlRIHszpY1TSVs2PVIn",
+          "name": "Start cassandra rebuild in new datacenter | maturity=EARLY_ADOPTER",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/multiDc/migration/cassandra/rebuild",
+            "method": "POST",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "70Um1BuHk9mZrcxXPwqz0",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "kS1c8hOCO32EovWegQ6RJ",
+                "name": "parallel",
+                "value": "",
+                "description": "",
+                "type": "query"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 6
+        },
+        {
+          "uid": "FgSJyLFXVd3Sj2auUIBFN",
+          "name": "Start cluster topology configuration - open firewall ports | maturity=EARLY_ADOPTER",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/multiDc/migration/clusterNodes/currentDc",
+            "method": "POST",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "CPN7F9PxakMM9msdfgX2q",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 7
+        },
+        {
+          "uid": "c7VIYkXF2UEfOZxquR7vy",
+          "name": "Get topology configuration status | maturity=EARLY_ADOPTER",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/multiDc/migration/clusterNodes/currentDc/:requestId",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "MIswWCRtTGlEkMenRQoFK",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "NwmoVKF3eEhaGcybMJzo2",
+                "name": "requestId",
+                "value": "",
+                "description": "",
+                "enabled": true,
+                "type": "path"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 8
+        },
+        {
+          "uid": "60F1eiIHrxInpNytXa3wq",
+          "name": "Get progress status of cluster preparation for a replication | maturity=EARLY_ADOPTER",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/multiDc/migration/clusterReplicationPreparation",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "6A12TX2AgvoX692RQcK3F",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 9
+        },
+        {
+          "uid": "ShWrtREzj7K2HlW0R6Eih",
+          "name": "Start procedure of cluster preparation for a replication | maturity=EARLY_ADOPTER",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/multiDc/migration/clusterReplicationPreparation",
+            "method": "POST",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "0DGuDmdLIwWchMmzE5m9r",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 10
+        },
+        {
+          "uid": "MdIwlOevDxwhkNx6c9xby",
+          "name": "Get cluster state of migration from single to multi datacenter cluster and its sub steps | maturity=EARLY_ADOPTER",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/multiDc/migration/clusterState",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "X7RGsdulBnLEDN613CCOq",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 11
+        },
+        {
+          "uid": "BRwRVNtjrLcEBZIypYmAs",
+          "name": "Modify the overall cluster state of migration from single to multi datacenter cluster | maturity=EARLY_ADOPTER",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/multiDc/migration/clusterState",
+            "method": "PUT",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "IkuD1u8d7Wg4AVAiBvKcK",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "qJKatmqY4Nl42JjslvBkZ",
+                "name": "status",
+                "value": "",
+                "description": "",
+                "type": "query"
+              },
+              {
+                "uid": "v3AOSb7fIGwElouhKLheI",
+                "name": "details",
+                "value": "",
+                "description": "",
+                "type": "query"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 12
+        },
+        {
+          "uid": "H8fLOcKbRf3IBJB8gS25L",
+          "name": "Get sub step of migration from single to multi datacenter cluster | maturity=EARLY_ADOPTER",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/multiDc/migration/clusterState/:subStep",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "Cb0KPSmm1HawWD9xOj476",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "OwoYWFkq06ZoNWQHy4NcT",
+                "name": "subStep",
+                "value": "",
+                "description": "",
+                "enabled": true,
+                "type": "path"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 13
+        },
+        {
+          "uid": "wJoJp4QCICwmd21EqxP4k",
+          "name": "Modify sub step of migration from single to multi datacenter cluster | maturity=EARLY_ADOPTER",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/multiDc/migration/clusterState/:subStep",
+            "method": "PUT",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "dbRsSTj2U1fq4nb1W9oza",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "cTkVR6c5ptYkrRvTQsU9F",
+                "name": "subStep",
+                "value": "",
+                "description": "",
+                "enabled": true,
+                "type": "path"
+              },
+              {
+                "uid": "CUMsfQ5t2VB3lbrvVNIt9",
+                "name": "status",
+                "value": "",
+                "description": "",
+                "type": "query"
+              },
+              {
+                "uid": "MnIlLy0pqtrHY3MUJg2h4",
+                "name": "details",
+                "value": "",
+                "description": "",
+                "type": "query"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 14
+        },
+        {
+          "uid": "32psmuZK44ccYzsCcTI2z",
+          "name": "Delete cluster topology draft | maturity=EARLY_ADOPTER",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/multiDc/migration/datacenterTopology",
+            "method": "DELETE",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "NanlihlUswx1Bje5mIMhe",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 15
+        },
+        {
+          "uid": "zODQte0mp7EivDfgklfyU",
+          "name": "Get cluster topology draft | maturity=EARLY_ADOPTER",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/multiDc/migration/datacenterTopology",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "SIwsxVvaaWNHMKJ2jDs13",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 16
+        },
+        {
+          "uid": "TKicLQElgNp6gIw1H10w6",
+          "name": "Create cluster topology draft | maturity=EARLY_ADOPTER",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/multiDc/migration/datacenterTopology",
+            "method": "POST",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "gJcJWUDWJjt8rcKetn1RV",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 17
+        },
+        {
+          "uid": "QIcm4Stz6dsZkoJABMfwE",
+          "name": "Start elasticsearch migration | maturity=EARLY_ADOPTER",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/multiDc/migration/elasticsearch",
+            "method": "POST",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "qVVaZcDFiyi5CGKGNEpf7",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 18
+        },
+        {
+          "uid": "hg4oANMDBQhGDUDIW2io4",
+          "name": "Verify elasticsearch migration status | maturity=EARLY_ADOPTER",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/multiDc/migration/elasticsearch/indexMigrationStatus",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "Sg861b1HuaQqagOD6M0qh",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 19
+        },
+        {
+          "uid": "zTjQSv1B54LapSxaqtMhZ",
+          "name": "Get elasticsearch migration status | maturity=EARLY_ADOPTER",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/multiDc/migration/elasticsearch/:requestId",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "JhiultwtXzMtssUtlneXf",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "0UOfcZ5C9OXGUEjoqvd2A",
+                "name": "requestId",
+                "value": "",
+                "description": "",
+                "enabled": true,
+                "type": "path"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 20
+        },
+        {
+          "uid": "lZfiHLWWViwDfgNGk17bx",
+          "name": "Finish migration | maturity=EARLY_ADOPTER",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/multiDc/migration/finish",
+            "method": "POST",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "wsyzmamoK36wVutRIYWHJ",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 21
+        },
+        {
+          "uid": "ovo2uAPNlGdMqn6UDUPU5",
+          "name": "Get state of in-server config migration (from single to multi datacenter cluster) | maturity=EARLY_ADOPTER",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/multiDc/migration/inServerconfigState",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "AJT9NMzYvRBL6FHAOSSY6",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 22
+        },
+        {
+          "uid": "Vlh43HUM6kTmGERmkirzG",
+          "name": "Clean up lost datacenter settings | maturity=EARLY_ADOPTER",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/multiDc/migration/lostDatacenterCleanUp",
+            "method": "POST",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "Ue3FMif7mYMw5qTmKWrHO",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 23
+        },
+        {
+          "uid": "1WmSU4UWXDIkYfEMbhsNp",
+          "name": "Start nodekeeper migration in current datacenter | maturity=EARLY_ADOPTER",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/multiDc/migration/nodekeeper/currentDc",
+            "method": "POST",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "W2QWiCpMIB6Cjt7TCKDLO",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 24
+        },
+        {
+          "uid": "HTZKOxpZIhdClHyl8WPhx",
+          "name": "Get status of nodekeeper migration in current datacenter | maturity=EARLY_ADOPTER",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/multiDc/migration/nodekeeper/currentDc/status",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "DjJ6QzLR6wkEvzIi9riCD",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 25
+        },
+        {
+          "uid": "6QDGhswwdbebk8T7kyWoh",
+          "name": "Get nodekeeper healthcheck | maturity=EARLY_ADOPTER",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/multiDc/migration/nodekeeper/healthCheck",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "zueFG1OgUi3TDMQpiB3jG",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 26
+        },
+        {
+          "uid": "Iwl8AP10u8mgS0SGcQRN7",
+          "name": "Start server migration in current datacenter | maturity=EARLY_ADOPTER",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/multiDc/migration/server",
+            "method": "POST",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "GImplAVhWnUEcZVW790AJ",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "NgRQq9KLxZKgNVWgKSTq6",
+                "name": "reconfigureTimeoutInMinutes",
+                "value": "",
+                "description": "",
+                "type": "query"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 27
+        },
+        {
+          "uid": "vTicWa9JPJFo4ZCLbiKyC",
+          "name": "Get server migration status | maturity=EARLY_ADOPTER",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/multiDc/migration/server/:requestId",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "dLyVmyBu5nSBhINn5TuxN",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "OrWKx6SqaUlNyonEIOIMt",
+                "name": "requestId",
+                "value": "",
+                "description": "",
+                "enabled": true,
+                "type": "path"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 28
+        }
+      ]
+    },
+    {
+      "uid": "uQ6Q4Vy7ubyRyvMstJp45",
+      "name": "Elasticsearch disaster recovery in multi-datacenter deployment",
+      "type": "folder",
+      "items": [
+        {
+          "uid": "WznzJ4Xyo7FZ7OqJBNosF",
+          "name": "Get status of disaster recovery. | maturity=EARLY_ADOPTER",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/multiDc/restore/elasticsearch/recover",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "tRqEzoEtZlAVMLbKeHJpn",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 1
+        },
+        {
+          "uid": "2jQACIUuLuhV0MCnJzilM",
+          "name": "Recover elasticsearch from a snapshot on one datacenter. | maturity=EARLY_ADOPTER",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/multiDc/restore/elasticsearch/recover",
+            "method": "POST",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "zlWSEdt4PBLAvBwx2vPJ5",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 2
+        },
+        {
+          "uid": "8gI1SDZK6rmfCWJi2HjMN",
+          "name": "Migrate servers and start components after disaster recovery | maturity=EARLY_ADOPTER",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/multiDc/restore/server/recovery",
+            "method": "POST",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "iJwG1q1tMNP9WTeO0NoUs",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "tExJKF7qDOFBMWbPriwk5",
+                "name": "reconfigureTimeoutInMinutes",
+                "value": "",
+                "description": "",
+                "type": "query"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 3
+        },
+        {
+          "uid": "nLQC2UKBFJJeNfFmGA7Yz",
+          "name": "Get status after server migration and start components in disaster recovery | maturity=EARLY_ADOPTER",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/multiDc/restore/server/recovery/:requestId",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "0t8FqGUbOwRQoabV7PSN0",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "biS2VRfl9704uIeLQoDNH",
+                "name": "requestId",
+                "value": "",
+                "description": "",
+                "enabled": true,
+                "type": "path"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 4
+        }
+      ]
+    },
+    {
+      "uid": "xzxydFCjMC09saUvGTZUS",
+      "name": "Cluster node",
+      "type": "folder",
+      "items": [
+        {
+          "uid": "EzPpIXS7MfLZLzw2FQQPv",
+          "name": "Get the cassandra read quorum override.",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/nodeManagement/cassandraQuorumOverride",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "c8Hc2VKHlanzgPwHsvL8i",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 1
+        },
+        {
+          "uid": "9kta4QKLhi6fHd4XhsSnc",
+          "name": "Override cassandra read quorum at runtime only for this particular server instance",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/nodeManagement/cassandraQuorumOverride/:quorum",
+            "method": "PUT",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "WfWi3aPaWHiFILYil8fRs",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "weA5tmLDgyRToTCYaqZcZ",
+                "name": "quorum",
+                "value": "",
+                "description": "",
+                "enabled": true,
+                "type": "path"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 2
+        },
+        {
+          "uid": "khG4kxn0fZImgr2WTeyEG",
+          "name": "deadNodeCleaning",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/nodeManagement/deadNodeCleaning",
+            "method": "DELETE",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "L796y5y6HuEjuYoDlb5W9",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "4VP4bRmGu7pqXdwxRip4s",
+                "name": "ip",
+                "value": "",
+                "description": "",
+                "type": "query"
+              },
+              {
+                "uid": "fYB4ORqcEn05rGBMalDGN",
+                "name": "requestedOnNode",
+                "value": "",
+                "description": "",
+                "type": "query"
+              },
+              {
+                "uid": "969WpRIvgdINa051rx2c7",
+                "name": "requestedByUser",
+                "value": "",
+                "description": "",
+                "type": "query"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 3
+        },
+        {
+          "uid": "dtMHVOr6sBG0GgFyBObCr",
+          "name": "finalizeJoining",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/nodeManagement/finalizeJoining",
+            "method": "PUT",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "NvJqMT54qqw317OIIVv47",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "Z1tmpvqDMKml3GnAshKld",
+                "name": "ip",
+                "value": "",
+                "description": "",
+                "type": "query"
+              },
+              {
+                "uid": "NEFamExOeL6QNkPGxmxfZ",
+                "name": "status",
+                "value": "",
+                "description": "",
+                "type": "query"
+              },
+              {
+                "uid": "brL25Z4wMqAVZfhQod0iZ",
+                "name": "forceUnlock",
+                "value": "",
+                "description": "",
+                "type": "query"
+              }
+            ],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"details\": \"\",\n  \"ip\": \"\",\n  \"result\": \"\"\n}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 4
+        },
+        {
+          "uid": "73K4f0CMRyeyqdLPCdbfX",
+          "name": "setInstallerStatus",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/nodeManagement/installerStatus",
+            "method": "POST",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "n341KUXx0Xtu8jZDc0CGz",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "f4nqWbPHlkxfKWjguSUwi",
+                "name": "ip",
+                "value": "",
+                "description": "",
+                "type": "query"
+              }
+            ],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"details\": \"\",\n  \"lastFinishedStep\": \"\",\n  \"status\": \"\"\n}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 5
+        },
+        {
+          "uid": "nZzFGZ59jsmIVFW4lGeCo",
+          "name": "Initialize verification if a node can be added to the cluster",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/nodeManagement/join/check",
+            "method": "POST",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "6v0Ee3SlNA3iayIyu2QUm",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "09VTrre8tEhX5QuT3RsXD",
+                "name": "ip",
+                "value": "",
+                "description": "",
+                "type": "query"
+              },
+              {
+                "uid": "qgdigEKcSoo9L1vdbyg8a",
+                "name": "timestamp",
+                "value": "",
+                "description": "",
+                "type": "query"
+              },
+              {
+                "uid": "42dXlkhBoLYlGvPHTwfZe",
+                "name": "datacenter",
+                "value": "",
+                "description": "",
+                "type": "query"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 6
+        },
+        {
+          "uid": "jNxR51hWeAx9kKTomcpTp",
+          "name": "Verification if a node can be added to the cluster status",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/nodeManagement/join/check/:requestId",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "RNE7V4uFtijNIfpQjRETX",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "i6HhTH9QedyzvqAGZY0x9",
+                "name": "requestId",
+                "value": "",
+                "description": "",
+                "enabled": true,
+                "type": "path"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 7
+        },
+        {
+          "uid": "DBAaJHbCxGfmxaPNcjnHx",
+          "name": "initializeNodeJoining",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/nodeManagement/joining",
+            "method": "POST",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "Lgac7QOY8ZrthgDMqUypK",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "dcnR5GEt1RNCoPQRZMHQN",
+                "name": "ip",
+                "value": "",
+                "description": "",
+                "type": "query"
+              },
+              {
+                "uid": "Jvw6AcKf1TDgScvgsutdD",
+                "name": "timestamp",
+                "value": "",
+                "description": "",
+                "type": "query"
+              },
+              {
+                "uid": "gA0c1VU1M26y9MmHieuiN",
+                "name": "datacenter",
+                "value": "",
+                "description": "",
+                "type": "query"
+              },
+              {
+                "uid": "BKQVZpIMt04WHqWp0FaEG",
+                "name": "rackName",
+                "value": "",
+                "description": "",
+                "type": "query"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 8
+        },
+        {
+          "uid": "EHLbCyew4sLw8S4LiDjDM",
+          "name": "getNodeJoining",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/nodeManagement/joining/:requestId",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "xalI1gBFVfMM6YgS9LTEK",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "7QTRQoB4P5uLELF6nO1qh",
+                "name": "requestId",
+                "value": "",
+                "description": "",
+                "enabled": true,
+                "type": "path"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 9
+        },
+        {
+          "uid": "eaJFlMzFWokWuSkeKFTrq",
+          "name": "Get node removal status",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/nodeManagement/nodeRemovalStatus",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "jbjKfib5kNp3xWfTTnFLg",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 10
+        },
+        {
+          "uid": "80a3XL5tzGWuyWTRPVtyO",
+          "name": "Restart node",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/nodeManagement/nodeRestart",
+            "method": "POST",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "8bZOSC02fDCMi2bR4dcC4",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 11
+        },
+        {
+          "uid": "Eb75Z9Xxul3zCeRhuXB40",
+          "name": "Get node's server status",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/nodeManagement/nodeServerStatus",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "eMhzaHHeDB7TXuldjEyGq",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 12
+        },
+        {
+          "uid": "Bg5Lt8Xzp2nRT0XNsv6Ix",
+          "name": "getNodekeeperProductVersion",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/nodeManagement/nodekeeperProductVersion",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "mes4NcYpQtrZBvVFaXLkr",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 13
+        },
+        {
+          "uid": "MBRzs6eNtTLVgFUa4Bzpy",
+          "name": "Get product version",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/nodeManagement/productVersion",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "vPXu9PxKRWZRKPuUO7Mvb",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 14
+        },
+        {
+          "uid": "BQvxAZbn9k871xBdcpmUJ",
+          "name": "Override which nodes can perform internal responsibilities",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/nodeManagement/responsibilityOverride",
+            "method": "PUT",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "rW2wQU5KRnis53N5QK5rp",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"responsibilityNodeIds\": []\n}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 15
+        },
+        {
+          "uid": "LJ9FcZCCqcBkNGSip3hv7",
+          "name": "Remove node",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/nodeManagement/triggerRemoveNode",
+            "method": "POST",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "67yoY4Ba3IaTQkKrrIoz9",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"ipAddress\": \"\",\n  \"nodeId\": 0\n}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 16
+        },
+        {
+          "uid": "VWq6taQveVDCoPdhvPVV4",
+          "name": "tryLockJoining",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/nodeManagement/tryLockJoining",
+            "method": "PUT",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "F64A83lsxkQoglbQtEo5h",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "ZRKoFhPHrKg4cXYqe7jzY",
+                "name": "ip",
+                "value": "",
+                "description": "",
+                "type": "query"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 17
+        },
+        {
+          "uid": "ozBKmEyd0pH1ssBh6wdSe",
+          "name": "tryLockRemoval",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/nodeManagement/tryLockRemoval",
+            "method": "PUT",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "ztRZWkaQJdwnxhl6mtE1g",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "h3PgQACe5aSnRaGf2GdjE",
+                "name": "id",
+                "value": "",
+                "description": "",
+                "type": "query"
+              },
+              {
+                "uid": "fxgjWJQaSJqhIGJ5CVNqd",
+                "name": "ip",
+                "value": "",
+                "description": "",
+                "type": "query"
+              },
+              {
+                "uid": "Ygkxwk8B4TaTEuSzPOgV2",
+                "name": "requestedOnNode",
+                "value": "",
+                "description": "",
+                "type": "query"
+              },
+              {
+                "uid": "RZGhpYFFw7XvSvh4M6tvi",
+                "name": "requestedByUser",
+                "value": "",
+                "description": "",
+                "type": "query"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 18
+        },
+        {
+          "uid": "cRg0hKjUei95HJw5Zpum6",
+          "name": "unlockRemoval",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/nodeManagement/unlockRemoval",
+            "method": "PUT",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "Knu61x4CLqiXDmd4BMcX5",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "DX8j0bFA2vgU3QiUT5uKK",
+                "name": "id",
+                "value": "",
+                "description": "",
+                "type": "query"
+              },
+              {
+                "uid": "85VkM5Qn2UPCN5MxVDIjm",
+                "name": "ip",
+                "value": "",
+                "description": "",
+                "type": "query"
+              },
+              {
+                "uid": "HAK8U0G5dE42GqRqdEMUe",
+                "name": "removalStopReason",
+                "value": "",
+                "description": "",
+                "type": "query"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 19
+        }
+      ]
+    },
+    {
+      "uid": "5DZBcCZqyfiZbzkU8gMfI",
+      "name": "Password policy",
+      "type": "folder",
+      "items": [
+        {
+          "uid": "1EVqf9tvToKq7q0CByliO",
+          "name": "Get default's realm password policy configuration",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/passwordPolicy",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "RYxx3zRsjcxOkQgJaC4DQ",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 1
+        },
+        {
+          "uid": "RprYOGHvXHMmnki5kqFBu",
+          "name": "Update password policy configuration",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/passwordPolicy",
+            "method": "PUT",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "tiV6Q9mH7hX6LnzGGfpip",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"minNumberOfDigits\": 0,\n  \"minNumberOfLowercaseChars\": 0,\n  \"minNumberOfNonAlphanumericChars\": 0,\n  \"minNumberOfUppercaseChars\": 0,\n  \"minPasswordLength\": 0\n}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 2
+        }
+      ]
+    },
+    {
+      "uid": "ushyOyWcIiKc6Rzeuvuxt",
+      "name": "Preferences",
+      "type": "folder",
+      "items": [
+        {
+          "uid": "NN3TKQC1H0go0y5JbFMpp",
+          "name": "Get Dynatrace Managed specific properties",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/preferences",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "gpBRzrrP17P27owXKANme",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 1
+        },
+        {
+          "uid": "2mnwP43e8vQZhK0z7s7gQ",
+          "name": "Update properties",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/preferences",
+            "method": "POST",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "6zcfvjUlilob6D2vZe3yk",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"backupEnabled\": false,\n  \"certificateManagementEnabled\": false,\n  \"certificateManagementPossible\": false,\n  \"communityCreateUser\": false,\n  \"communityExternalSearch\": false,\n  \"helpChatEnabled\": false,\n  \"readOnlyRemoteAccessAllowed\": false,\n  \"remoteAccessOnDemandOnly\": false,\n  \"ruxitMonitorsRuxit\": false,\n  \"supportAllowRemoteAccess\": false,\n  \"supportSendBilling\": false,\n  \"supportSendClusterHealth\": false,\n  \"supportSendEvents\": false,\n  \"suppressNonBillingRelevantData\": false,\n  \"telemetrySharing\": false\n}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 2
+        }
+      ]
+    },
+    {
+      "uid": "2Wp37LaQ1qMSQKmOHc4Mz",
+      "name": "Internet proxy",
+      "type": "folder",
+      "items": [
+        {
+          "uid": "rYUAtJlJfK9Yxyg1R2n56",
+          "name": "Remove cluster proxy configuration",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/proxy/configuration",
+            "method": "DELETE",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "HsYHbZTeimMHvv7HmUWHq",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 1
+        },
+        {
+          "uid": "9C0KU4UeX4XxRBscQte4m",
+          "name": "Get cluster proxy configuration",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/proxy/configuration",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "tEPFkkfo17hBVolhrwHyh",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 2
+        },
+        {
+          "uid": "W3ZvM8ufHHBlqhDCHoyma",
+          "name": "Set/update cluster proxy configuration",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/proxy/configuration",
+            "method": "PUT",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "lqrMqTNGUAb6VB8sWPHgY",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"nonProxyHosts\": [],\n  \"password\": \"\",\n  \"port\": 0,\n  \"scheme\": \"\",\n  \"server\": \"\",\n  \"user\": \"\"\n}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 3
+        },
+        {
+          "uid": "88WqDCfKxRmiv4YPeIPPr",
+          "name": "Get proxy configurations for all Data Centers (Multi Data Center deployment)",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/proxy/configurations",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "h8LpIRuvdUsxxcbLjKrb8",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 4
+        },
+        {
+          "uid": "iEWpyByBDYUl5DocisIXP",
+          "name": "Remove Data Center proxy configuration (Multi Data Center deployment)",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/proxy/configurations/:dc",
+            "method": "DELETE",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "he7A5ICyH7VOkRmTuhmpq",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "ae5lIOKetbLc7vXcozqUY",
+                "name": "dc",
+                "value": "",
+                "description": "Data Center",
+                "enabled": true,
+                "type": "path"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 5
+        },
+        {
+          "uid": "Y58W3gUBkZQsKnnQ7sFnj",
+          "name": "Get Data Center proxy configuration (Multi Data Center deployment)",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/proxy/configurations/:dc",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "cSqYvtszBf4qA8GLZhamn",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "iZ3ruHR7CcVl84ySJs5C9",
+                "name": "dc",
+                "value": "",
+                "description": "Data Center",
+                "enabled": true,
+                "type": "path"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 6
+        },
+        {
+          "uid": "NBF7CT42LoKAxWURyBfhw",
+          "name": "Set/update Data Center proxy configuration (Multi Data Center deployment)",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/proxy/configurations/:dc",
+            "method": "PUT",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "SIVe8QoXjrIdTTDOAdheA",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "MaGU85KSL1uHkc9RmeNVZ",
+                "name": "dc",
+                "value": "",
+                "description": "Data Center",
+                "enabled": true,
+                "type": "path"
+              }
+            ],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"nonProxyHosts\": [],\n  \"password\": \"\",\n  \"port\": 0,\n  \"scheme\": \"\",\n  \"server\": \"\",\n  \"user\": \"\"\n}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 7
+        },
+        {
+          "uid": "MTkVkbW0S6sw8JIikbNAP",
+          "name": "Test Internet connection using given proxy configuration",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/proxy/test",
+            "method": "PUT",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "L38hAThIadq7UMzyFZqzJ",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"nonProxyHosts\": [],\n  \"password\": \"\",\n  \"port\": 0,\n  \"scheme\": \"\",\n  \"server\": \"\",\n  \"user\": \"\"\n}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 8
+        },
+        {
+          "uid": "vNJ36rRDaXhD2irJBLHzZ",
+          "name": "Test Internet connection from specific Data Center using given proxy configuration (Multi Data Center deployment)",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/proxy/test/:dc",
+            "method": "PUT",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "8kOqqSoO3oJlqRmynqMGC",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "tw64hqYiOP2PwuuTsFiUm",
+                "name": "dc",
+                "value": "",
+                "description": "Data Center",
+                "enabled": true,
+                "type": "path"
+              }
+            ],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"nonProxyHosts\": [],\n  \"password\": \"\",\n  \"port\": 0,\n  \"scheme\": \"\",\n  \"server\": \"\",\n  \"user\": \"\"\n}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 9
+        }
+      ]
+    },
+    {
+      "uid": "VEhru7DlXKSo4Gaob63zE",
+      "name": "SMTP settings",
+      "type": "folder",
+      "items": [
+        {
+          "uid": "uX0wwl5fRiLJCZkfIg30r",
+          "name": "Get SMTP configuration",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/smtp",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "HKavkT0AcEUq2NiAJpsLc",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 1
+        },
+        {
+          "uid": "vxAYhGTzCAROEEv3tonw3",
+          "name": "Update SMTP configuration",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/smtp",
+            "method": "POST",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "RukVb8Wiy9raECciSgtqt",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"allowFallbackViaMissionControl\": false,\n  \"connectionSecurity\": \"\",\n  \"hostName\": \"\",\n  \"isPasswordConfigured\": false,\n  \"password\": \"\",\n  \"port\": 0,\n  \"senderEmailAddress\": \"\",\n  \"useSmtpServer\": false,\n  \"userName\": \"\"\n}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 2
+        },
+        {
+          "uid": "3DIUFln7dIgyxKQXifRSp",
+          "name": "Send test email",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/smtp/sendTestMessage/:emailAddress",
+            "method": "POST",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "9MyuzqjqD5whBTdN1pXEF",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "Osk1fZrZyCkmiTbk5qFpS",
+                "name": "emailAddress",
+                "value": "",
+                "description": "",
+                "enabled": true,
+                "type": "path"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 3
+        }
+      ]
+    },
+    {
+      "uid": "K6fiL9cgqJgCKyd6ZdDzV",
+      "name": "SSL certificates",
+      "type": "folder",
+      "items": [
+        {
+          "uid": "jFKDSXnS8r7s7XdEYCXuj",
+          "name": "Get certificate-storage status",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/sslCertificate/store/:entityType/:entityId",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "RZV5cyJdmtxeDWfsYxhH5",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "ux7AWzt12u5Igzw93osUc",
+                "name": "entityType",
+                "value": "",
+                "description": "entity type, possible values = \"COLLECTOR\" ",
+                "enabled": true,
+                "type": "path"
+              },
+              {
+                "uid": "7VEfccqijc1VnCybYXCHx",
+                "name": "entityId",
+                "value": "",
+                "description": "Node ID, which can be extracted from the URL in 'Node details' view.",
+                "enabled": true,
+                "type": "path"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 1
+        },
+        {
+          "uid": "8v7dcGrFJxEg6V7xtFHCD",
+          "name": "Store SSL certificate status",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/sslCertificate/store/:entityType/:entityId",
+            "method": "POST",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "RodJM4nxsjirfYIiqDKqW",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "4hDY9nVs77NJ9YyMwKmzq",
+                "name": "entityType",
+                "value": "",
+                "description": "entity type, possible values = \"SERVER, COLLECTOR\" ",
+                "enabled": true,
+                "type": "path"
+              },
+              {
+                "uid": "IDLpqmXkeqISJjfJCJ120",
+                "name": "entityId",
+                "value": "",
+                "description": "Node ID, which can be extracted from the URL in 'Node details' view.",
+                "enabled": true,
+                "type": "path"
+              }
+            ],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"certificateChainEncoded\": \"\",\n  \"privateKeyEncoded\": \"\",\n  \"publicKeyCertificateEncoded\": \"\"\n}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 2
+        },
+        {
+          "uid": "LFyxX204SpqguguiN6Npl",
+          "name": "SSL certificate details.",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/sslCertificate/:entityType/:entityId",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "azvH36vC2uMC7gzRH5qyZ",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "fLXitoqbcAUdAcijjU5xG",
+                "name": "entityType",
+                "value": "",
+                "description": "entity type, possible values = \"SERVER, COLLECTOR\" ",
+                "enabled": true,
+                "type": "path"
+              },
+              {
+                "uid": "b3KUqWewTchCcUn4oK5YK",
+                "name": "entityId",
+                "value": "",
+                "description": "Node ID, which can be extracted from the URL in 'Node details' view.",
+                "enabled": true,
+                "type": "path"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 3
+        }
+      ]
+    },
+    {
+      "uid": "6QC6jAb1lBNyb4FaBsfCE",
+      "name": "SSO configuration",
+      "type": "folder",
+      "items": [
+        {
+          "uid": "g6O1Qstp7IOchwlzwOgYu",
+          "name": "Get SAML SP X.509 certificate details",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/sso/saml/sp/cert",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "gEQQ3sctLIiE1AzYQVlHm",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 1
+        },
+        {
+          "uid": "EIMmrBtdcNKHjh4Ku0dH1",
+          "name": "Update SAML SP X.509 certificate",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/sso/saml/sp/cert",
+            "method": "PUT",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "pfuM5NCrSkNGIGCYPWzVr",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"privateKeyEncoded\": \"\",\n  \"publicKeyCertificateEncoded\": \"\"\n}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 2
+        }
+      ]
+    },
+    {
+      "uid": "0paqkvGAdh1smMJgW3kLD",
+      "name": "Support Archives",
+      "type": "folder",
+      "items": [
+        {
+          "uid": "aZcdxuFwMJoe80yDwfXqX",
+          "name": "Trigger support upgrade generation",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/supportArchive",
+            "method": "POST",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "ZTCPAP2M5zV0492mmSUl7",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"includeActiveGateData\": false,\n  \"includeAgentRegistryLogs\": false,\n  \"includeDebugLogs\": false,\n  \"includeLauncherLogs\": false,\n  \"includeLogs\": false,\n  \"includeMonitoringConfigAuditLogs\": false,\n  \"includeOtherAuditLogs\": false,\n  \"includeServerData\": false,\n  \"numberOfDays\": 0\n}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 1
+        },
+        {
+          "uid": "ySyGz7R2wwwn4eBwAOpfe",
+          "name": "Delete existing support archive",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/supportArchive/:id",
+            "method": "DELETE",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "6j4Ll27P5A6ppJnijq7Lj",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "jq8aopLRY2TSG4PDsYOwA",
+                "name": "id",
+                "value": "",
+                "description": "",
+                "enabled": true,
+                "type": "path"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 2
+        },
+        {
+          "uid": "qiyWh3pmSQ4GunDmukOjJ",
+          "name": "Get support upgrade file",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/supportArchive/:id",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "xGozrbCeYnSvesftapHuz",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "FQgIflS1lsZSjKPqZzbkY",
+                "name": "id",
+                "value": "",
+                "description": "",
+                "enabled": true,
+                "type": "path"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 3
+        },
+        {
+          "uid": "wF2L5UJ2eoT6cEkfPIqWR",
+          "name": "Cancel support upgrade generation",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/supportArchive/:id",
+            "method": "PUT",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "bIY43gRxZRJ7cLp4uDwW0",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "Bk3nWgxPvXSyKjcXWldGi",
+                "name": "id",
+                "value": "",
+                "description": "",
+                "enabled": true,
+                "type": "path"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 4
+        },
+        {
+          "uid": "tlLcmU5RHk3OAoej36Uou",
+          "name": "Get support upgrade generation report",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/supportArchive/:id/report",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "17tSLQbMPSlK7pN4IUKW6",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "IjSbBJPFWR3lrRnSmzLlq",
+                "name": "id",
+                "value": "",
+                "description": "",
+                "enabled": true,
+                "type": "path"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 5
+        },
+        {
+          "uid": "EHqIPvgpXPppqMDgM99aO",
+          "name": "Get support upgrade generation status",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/supportArchive/:id/status",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "Xy3NXhbg3lV12pXr7D5cO",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "U1DAMZ3tB0HqWKp5y2F4x",
+                "name": "id",
+                "value": "",
+                "description": "",
+                "enabled": true,
+                "type": "path"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 6
+        }
+      ]
+    },
+    {
+      "uid": "yYxeWUgZGEfUmEEBIpxOr",
+      "name": "Updates",
+      "type": "folder",
+      "items": [
+        {
+          "uid": "bbdqnlnSiPUoieUtgMYcY",
+          "name": "Get system precondition check state for the cluster",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/upgradeManagement/clusterUpgradeStartupState",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "iVV4kxEVxmWH216zn0zjV",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 1
+        },
+        {
+          "uid": "PohH2ThEZmW4Wj99lOG0i",
+          "name": "Get list of installation files and their cluster-wide availability information",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/upgradeManagement/installationFiles",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "9azUBz52XRPpXxLcXtu1K",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 2
+        },
+        {
+          "uid": "oLi7HY1ZoNfl6aUSzewQD",
+          "name": "Trigger removal of installation package",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/upgradeManagement/installationFiles/:type/:version",
+            "method": "DELETE",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "g1flpTWLyTqUL5pIRkVkG",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "BCnEC3VsASIjohmvIadMa",
+                "name": "type",
+                "value": "",
+                "description": "Installation package type, possible values = \"SERVER, AGENT, JS_AGENT, SG, NGINX\" ",
+                "enabled": true,
+                "type": "path"
+              },
+              {
+                "uid": "GCw9o4kc0r8msYTK7byqZ",
+                "name": "version",
+                "value": "",
+                "description": "",
+                "enabled": true,
+                "type": "path"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 3
+        },
+        {
+          "uid": "O0y2Zqe2GytMLjLNDM3vF",
+          "name": "Modify update package state. Particular package might be excluded from download or re-downloaded.",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/upgradeManagement/installationFiles/:type/:version",
+            "method": "PUT",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "Va9qMqRu7Q1whzenF4hXm",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "2uEjSUBCLTW1dYuLpK5i8",
+                "name": "type",
+                "value": "",
+                "description": "Installation package type, possible values = \"SERVER, AGENT, JS_AGENT, SG, NGINX\" ",
+                "enabled": true,
+                "type": "path"
+              },
+              {
+                "uid": "pdIX84hWredUXvUxN9bRQ",
+                "name": "version",
+                "value": "",
+                "description": "",
+                "enabled": true,
+                "type": "path"
+              }
+            ],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"excludedFromDownload\": false\n}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 4
+        },
+        {
+          "uid": "0MyMvA8xf31Df7P7iRWal",
+          "name": "Trigger manual cluster update",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/upgradeManagement/triggerUpgrade",
+            "method": "POST",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "y8NfNWeyrqxCYSW1WjJw7",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 5
+        }
+      ]
+    },
+    {
+      "uid": "BbuRmC0Kc6ua3wRdVMS2a",
+      "name": "User repository configuration",
+      "type": "folder",
+      "items": [
+        {
+          "uid": "0ZOGOn3XzzAcnJW2xekMC",
+          "name": "Get authentication mode",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/userRepository/authenticationMode",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "hLRyUSCqOO4uAnQXKizpf",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 1
+        },
+        {
+          "uid": "AKefyfDkP1NAivxPpY7GS",
+          "name": "Update authentication mode",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/userRepository/authenticationMode",
+            "method": "POST",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "4PCN4DBMSnceYq3Pjoulc",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"authenticationProvider\": \"\",\n  \"authorizationProvider\": \"\",\n  \"ldapDebugMode\": {\n    \"enabled\": false,\n    \"forHowManyHoursEnabled\": 0\n  },\n  \"ssoOnly\": false\n}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 2
+        },
+        {
+          "uid": "rkHRh92smoQsk2xumDdd4",
+          "name": "Get LDAP configuration",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/userRepository/ldap/connectionConfiguration",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "LrAVcFO318E4U5lMgLITA",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 3
+        },
+        {
+          "uid": "DSKHuJPQ9tHmquMo3Nwh9",
+          "name": "Update LDAP connection",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/userRepository/ldap/connectionConfiguration",
+            "method": "POST",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "A3GT13yp040eVCE8Rw1YK",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"bindDn\": \"\",\n  \"bindPassword\": \"\",\n  \"bindPasswordSet\": false,\n  \"hostName\": \"\",\n  \"port\": 0,\n  \"referralHopLimit\": 0,\n  \"shouldUseSecureConnection\": false\n}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 4
+        },
+        {
+          "uid": "BjiDzsdO1gsxxKbMZ4GKg",
+          "name": "Get LDAP group configuration",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/userRepository/ldap/queryGroups",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "e3vKLbNpJQFKyWCWxOGuq",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 5
+        },
+        {
+          "uid": "JnA3vC8NaQtr87RtR0RGj",
+          "name": "Update LDAP groups query configuration",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/userRepository/ldap/queryGroups",
+            "method": "POST",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "ELV54VjIOqj8UWULSIOfj",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"groupsDisplayNameAttribute\": \"\",\n  \"groupsDn\": \"\",\n  \"groupsFilter\": \"\",\n  \"groupsIdAttribute\": \"\",\n  \"groupsMemberAttribute\": \"\"\n}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 6
+        },
+        {
+          "uid": "rsZGrJGrBfLYU1K1j1axT",
+          "name": "Get LDAP users query configuration",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/userRepository/ldap/queryUsers",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "jlntZeZhsGjNt5koL6Dae",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 7
+        },
+        {
+          "uid": "00A2PpvcIqNtzKqdr1nnZ",
+          "name": "Update LDAP users query configuration",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/userRepository/ldap/queryUsers",
+            "method": "POST",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "G2BcgXla0Bh9ySpsT4DtO",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"usersAccountNameAttribute\": \"\",\n  \"usersBaseDn\": \"\",\n  \"usersEmailAttribute\": \"\",\n  \"usersFilter\": \"\",\n  \"usersFirstNameAttribute\": \"\",\n  \"usersLastNameAttribute\": \"\",\n  \"usersMembershipAttribute\": \"\"\n}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 8
+        }
+      ]
+    },
+    {
+      "uid": "6q6k42kbZp9apiG6YKmHt",
+      "name": "Users",
+      "type": "folder",
+      "items": [
+        {
+          "uid": "z2LvVNS9SeDpXaHZUCCYP",
+          "name": "Get users",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/users",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "e2iOMjm8XLnWNO7Knc5ts",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 1
+        },
+        {
+          "uid": "4Jv2WJyCDMhMpN9rZIeTu",
+          "name": "Create user",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/users",
+            "method": "POST",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "5Kgvc8Kl0SRJRBd3GxugA",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"email\": \"\",\n  \"firstName\": \"\",\n  \"groups\": [],\n  \"id\": \"\",\n  \"lastName\": \"\",\n  \"passwordClearText\": \"\"\n}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 2
+        },
+        {
+          "uid": "VwaZHJyrlfPslPY36v9u6",
+          "name": "Update user",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/users",
+            "method": "PUT",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "ND5nkuM5WvwauuAseMmZS",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"email\": \"\",\n  \"firstName\": \"\",\n  \"groups\": [],\n  \"id\": \"\",\n  \"lastName\": \"\",\n  \"passwordClearText\": \"\"\n}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 3
+        },
+        {
+          "uid": "rH9b1gT8rzP8anDf0nF5e",
+          "name": "Create users",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/users/bulk",
+            "method": "POST",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "DWof7wbhz7hpVlH1JtzU5",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "[\n  {\n    \"email\": \"\",\n    \"firstName\": \"\",\n    \"groups\": [],\n    \"id\": \"\",\n    \"lastName\": \"\",\n    \"passwordClearText\": \"\"\n  }\n]",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 4
+        },
+        {
+          "uid": "rdEnKsTJZeI4GB2AYVmwL",
+          "name": "Delete user",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/users/:id",
+            "method": "DELETE",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "pXcKCyAYzRfWyUbcgfGlO",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "ActQ1TwIjpJKMpROIPzZf",
+                "name": "id",
+                "value": "",
+                "description": "User ID path parameter. Missing or empty values will return a 'Bad Request'.",
+                "enabled": true,
+                "type": "path"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 5
+        },
+        {
+          "uid": "ZMSFRzu6pRLU5ZYwG9AdX",
+          "name": "Get user",
+          "type": "http-request",
+          "request": {
+            "url": "https://{{DT_HOST}}/api/v1.0/onpremise/users/:id",
+            "method": "GET",
+            "auth": {
+              "mode": "none",
+              "basic": null,
+              "bearer": null,
+              "digest": null
+            },
+            "headers": [
+              {
+                "uid": "VDnVt5nCh1bpeSgXP92kh",
+                "name": "Authorization",
+                "value": "Api-Token {{DT_TOKEN}}",
+                "description": "Authentication header",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "qwAKuwtFk8TlRWv32I3Yk",
+                "name": "id",
+                "value": "",
+                "description": "User ID path parameter. Missing or empty values will return a 'Bad Request'",
+                "enabled": true,
+                "type": "path"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "res": null
+            }
+          },
+          "seq": 6
+        }
+      ]
+    }
+  ]
+}
